@@ -1,7 +1,7 @@
 ARG BASE_IMAGE=debian:trixie-slim
 
 FROM ${BASE_IMAGE} AS base
-ARG USE_GIT_BRANCH=v0.24.19
+ARG USE_GIT_BRANCH=v0.25.1
 
 RUN apt-get update
 

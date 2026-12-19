@@ -48,41 +48,41 @@ See the following table for changes starting from 2023-07-20.
 
 Date|Major Changes
 :---|:---
-2026-12-13|Bump to mpd 0.25.2 (see issue [#101](https://github.com/GioF71/mpd-compiler-docker/issues/101))
-2026-12-06|Bump to mpd 0.25.1 (see issue [#99](https://github.com/GioF71/mpd-compiler-docker/issues/99))
-2026-11-12|Bump to mpd 0.24.19 (see issue [#97](https://github.com/GioF71/mpd-compiler-docker/issues/97))
-2026-10-31|Bump to mpd 0.24.18 (see issue [#95](https://github.com/GioF71/mpd-compiler-docker/issues/95))
-2026-10-24|Bump to mpd 0.24.17 (see issue [#93](https://github.com/GioF71/mpd-compiler-docker/issues/93))
-2026-10-18|Bump to mpd 0.24.16 (see issue [#91](https://github.com/GioF71/mpd-compiler-docker/issues/91))
-2026-08-25|Bump to mpd 0.24.15 (see issue [#88](https://github.com/GioF71/mpd-compiler-docker/issues/88))
+2026-12-13|Bump to latest mpd version (see issue [#101](https://github.com/GioF71/mpd-compiler-docker/issues/101))
+2026-12-06|Bump to latest mpd version (see issue [#99](https://github.com/GioF71/mpd-compiler-docker/issues/99))
+2026-11-12|Bump to latest mpd version (see issue [#97](https://github.com/GioF71/mpd-compiler-docker/issues/97))
+2026-10-31|Bump to latest mpd version (see issue [#95](https://github.com/GioF71/mpd-compiler-docker/issues/95))
+2026-10-24|Bump to latest mpd version (see issue [#93](https://github.com/GioF71/mpd-compiler-docker/issues/93))
+2026-10-18|Bump to latest mpd version (see issue [#91](https://github.com/GioF71/mpd-compiler-docker/issues/91))
+2026-08-25|Bump to latest mpd version (see issue [#88](https://github.com/GioF71/mpd-compiler-docker/issues/88))
 2026-07-20|Update github actions (see issue [#86](https://github.com/GioF71/mpd-compiler-docker/issues/86))
-2026-07-20|Bump to mpd 0.24.13 (see issue [#84](https://github.com/GioF71/mpd-compiler-docker/issues/84))
+2026-07-20|Bump to latest mpd version (see issue [#84](https://github.com/GioF71/mpd-compiler-docker/issues/84))
 2026-06-01|Bump to debian trixie
-2026-05-16|Bump to mpd 0.24.12 (see issue [#77](https://github.com/GioF71/mpd-compiler-docker/issues/77))
-2026-05-09|Bump to mpd 0.24.10 (see issue [#75](https://github.com/GioF71/mpd-compiler-docker/issues/75))
-2026-04-08|Bump to mpd 0.24.9 (see issue [#73](https://github.com/GioF71/mpd-compiler-docker/issues/73))
-2026-02-01|Bump to mpd 0.24.8 (see issue [#71](https://github.com/GioF71/mpd-compiler-docker/issues/71))
-2025-10-22|Bump to mpd 0.24.6 (see issue [#69](https://github.com/GioF71/mpd-compiler-docker/issues/69))
+2026-05-16|Bump to latest mpd version (see issue [#77](https://github.com/GioF71/mpd-compiler-docker/issues/77))
+2026-05-09|Bump to latest mpd version (see issue [#75](https://github.com/GioF71/mpd-compiler-docker/issues/75))
+2026-04-08|Bump to latest mpd version (see issue [#73](https://github.com/GioF71/mpd-compiler-docker/issues/73))
+2026-02-01|Bump to latest mpd version (see issue [#71](https://github.com/GioF71/mpd-compiler-docker/issues/71))
+2025-10-22|Bump to latest mpd version (see issue [#69](https://github.com/GioF71/mpd-compiler-docker/issues/69))
 2025-08-03|Remove wrong reference to 0.24.3
 2025-08-02|Restore GitHub workflow
-2025-08-02|Bump to mpd 0.24.5
+2025-08-02|Bump to latest mpd version
 2025-06-15|Add support for linux/arm/v6 (see issue [#63](https://github.com/GioF71/mpd-compiler-docker/issues/63))
-2025-05-27|Bump to mpd 0.24.4 (see issue [#61](https://github.com/GioF71/mpd-compiler-docker/issues/61))
+2025-05-27|Bump to latest mpd version (see issue [#61](https://github.com/GioF71/mpd-compiler-docker/issues/61))
 2025-05-08|Build in release mode
 2025-05-08|Avoid apt-get upgrade
 2025-05-08|Remove non-lts ubuntu base images
 2025-05-08|Sort debian versions in build.sh
-2025-04-13|Bump to mpd 0.24.3 (see issue [#58](https://github.com/GioF71/mpd-compiler-docker/issues/58))
-2025-03-27|Bump to mpd 0.24.2 (see issue [#56](https://github.com/GioF71/mpd-compiler-docker/issues/56))
-2025-03-23|Bump to mpd 0.24.1 (see issue [#54](https://github.com/GioF71/mpd-compiler-docker/issues/54))
-2025-02-07|Bump to mpd 0.23.17 (see issue [#50](https://github.com/GioF71/mpd-compiler-docker/issues/50))
-2024-12-27|Bump to mpd 0.23.16 (see issue [#48](https://github.com/GioF71/mpd-compiler-docker/issues/48))
+2025-04-13|Bump to latest mpd version (see issue [#58](https://github.com/GioF71/mpd-compiler-docker/issues/58))
+2025-03-27|Bump to latest mpd version (see issue [#56](https://github.com/GioF71/mpd-compiler-docker/issues/56))
+2025-03-23|Bump to latest mpd version (see issue [#54](https://github.com/GioF71/mpd-compiler-docker/issues/54))
+2025-02-07|Bump to latest mpd version (see issue [#50](https://github.com/GioF71/mpd-compiler-docker/issues/50))
+2024-12-27|Bump to latest mpd version (see issue [#48](https://github.com/GioF71/mpd-compiler-docker/issues/48))
 2024-06-13|Add support for noble (see issue [#46](https://github.com/GioF71/mpd-compiler-docker/issues/46))
 2023-12-22|Dropped lunar builds (see issue [#44](https://github.com/GioF71/mpd-compiler-docker/issues/44))
-2023-12-22|Bump to mpd 0.23.15 (see issue [#42](https://github.com/GioF71/mpd-compiler-docker/issues/42))
+2023-12-22|Bump to latest mpd version (see issue [#42](https://github.com/GioF71/mpd-compiler-docker/issues/42))
 2023-10-11|Add support for mantic (see issue [#39](https://github.com/GioF71/mpd-compiler-docker/issues/39))
 2023-10-10|Unified github workflow (see issue [#36](https://github.com/GioF71/mpd-compiler-docker/issues/36))
-2023-10-10|Bump to mpd 0.23.14 (see issue [#37](https://github.com/GioF71/mpd-compiler-docker/issues/37))
+2023-10-10|Bump to latest mpd version (see issue [#37](https://github.com/GioF71/mpd-compiler-docker/issues/37))
 2023-08-29|Debian builds for arm/v5 instead of v6 (see issue [#34](https://github.com/GioF71/mpd-compiler-docker/issues/34))
 2023-07-21|Slim down image size, fix workflow warnings
 2023-07-20|Apt install commands optimization (see issue [#31](https://github.com/GioF71/mpd-compiler-docker/issues/31))

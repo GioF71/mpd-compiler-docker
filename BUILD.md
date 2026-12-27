@@ -57,12 +57,12 @@ Workflow: `.github/workflows/docker-multi-arch.yml`
 
 ## TODO / Incremental Plan
 
-### Step 1 — Split into a per-platform matrix with native runners (next)
+### Step 1 — Split into a per-platform matrix with native runners (done)
 
 Goal: stop using QEMU for `amd64` and `arm64`, and give each platform its own
 runner.
 
-- [ ] Convert the `release` job to a platform matrix, for example:
+- [x] Convert the `release` job to a platform matrix, for example:
 
   ```yaml
   strategy:
@@ -81,18 +81,18 @@ runner.
           runner: ubuntu-latest   # QEMU
   ```
 
-- [ ] Set up QEMU only for the QEMU-based legs (or keep it for now; it only
+- [x] Set up QEMU only for the QEMU-based legs (or keep it for now; it only
   needs to run on the legs that need emulation).
-- [ ] Push each platform build under a temporary per-platform tag, e.g.
+- [x] Push each platform build under a temporary per-platform tag, e.g.
   `giof71/mpd-compiler:trixie-amd64`, `...:trixie-arm64`, etc.
   - Do **not** push single-platform builds directly to the final multi-arch
     tags, or each platform overwrites the previous manifest.
-- [ ] Add a final `merge` job (`needs:` the platform matrix) that combines the
+- [x] Add a final `merge` job (`needs:` the platform matrix) that combines the
   platform images into the final tags using:
   `docker buildx imagetools create -t <final-tag> <platform-tag-1> <platform-tag-2> ...`
-- [ ] Keep labels/config identical across merged images so the final manifest
+- [x] Keep labels/config identical across merged images so the final manifest
   points to the right per-platform digests.
-- [ ] Verify final tags still include `:trixie`, `:trixie-slim`, `:latest`,
+- [x] Verify final tags still include `:trixie`, `:trixie-slim`, `:latest`,
   `:stable`, and the versioned tags emitted by `prepare-docker-build.sh`.
 
 ### Step 2 — Add GitHub Actions build cache

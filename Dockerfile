@@ -68,13 +68,13 @@ RUN apt-get -y install meson \
 
 RUN mkdir /source
 WORKDIR /source
-RUN git clone https://github.com/GioF71/MPD.git --branch ${USE_GIT_BRANCH}
+RUN git clone --depth 1 --branch ${USE_GIT_BRANCH} https://github.com/GioF71/MPD.git
 WORKDIR /source/MPD
 RUN meson setup . output/release --buildtype=release -Db_ndebug=false
 RUN ninja -C output/release
 RUN mkdir -p /app/bin
 RUN cp /source/MPD/output/release/mpd /app/bin/mpd
-RUN git checkout ${USE_GIT_BRANCH}-ups
+RUN git fetch --depth 1 origin ${USE_GIT_BRANCH}-ups && git checkout FETCH_HEAD
 RUN ninja -C output/release
 RUN cp /source/MPD/output/release/mpd /app/bin/mpd-ups
 

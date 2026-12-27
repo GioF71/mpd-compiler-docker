@@ -97,14 +97,14 @@ runner.
 
 ### Step 2 — Add GitHub Actions build cache
 
-- [ ] Add Buildx cache to the build step:
+- [x] Add Buildx cache to the build step:
 
   ```yaml
-  cache-from: type=gha,scope=${{ matrix.platform }}
-  cache-to: type=gha,mode=max,scope=${{ matrix.platform }}
+  cache-from: type=gha,scope=${{ matrix.platform_tag }}
+  cache-to: type=gha,mode=max,scope=${{ matrix.platform_tag }}
   ```
 
-- [ ] Be careful with caching the `git clone` / source layer: a cached clone
+- [x] Be careful with caching the `git clone` / source layer: a cached clone
   layer could serve stale MPD source after the branch advances. Either pin/cache
   key it via the build arg/version or split clone from build carefully.
 - [ ] Consider a cache-warming workflow on `main` so tag builds start warm.
@@ -119,7 +119,7 @@ runner.
 
 ### Step 4 — Optimize the Dockerfile
 
-- [ ] Make the MPD clone shallow and pinned to the target version:
+- [x] Make the MPD clone shallow and pinned to the target version:
   `git clone --depth 1 --branch ...`
 - [ ] Add BuildKit apt cache mounts for `apt-get` layers, e.g.
   `--mount=type=cache,target=/var/cache/apt,sharing=locked`.

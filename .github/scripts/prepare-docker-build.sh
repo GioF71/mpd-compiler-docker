@@ -14,7 +14,7 @@ printf 'REF: [%s]\n' "$ref"
 
 build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7"
 if [[ "$distro_id" == "trixie" ]]; then
-  build_platforms="${build_platforms},linux/arm/v6,linux/arm/v5"
+  build_platforms="${build_platforms},linux/arm/v6"
 fi
 
 declare -A base_image_from_matrix

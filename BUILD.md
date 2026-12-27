@@ -114,16 +114,16 @@ runner.
   - `linux/arm/v5` and `linux/arm/v6` were removed from the workflow,
     prepare script, local build helpers, and prebuilt update script.
 
-### Step 4 — Optimize the Dockerfile
+### Step 4 — Optimize the Dockerfile (done)
 
 - [x] Make the MPD clone shallow and pinned to the target version:
   `git clone --depth 1 --branch ...`
-- [ ] Add BuildKit apt cache mounts for `apt-get` layers, e.g.
+- [x] Add BuildKit apt cache mounts for `apt-get` layers, e.g.
   `--mount=type=cache,target=/var/cache/apt,sharing=locked`.
-- [ ] Add `ccache` and wire it into the Meson build, mounted at a cache dir.
-- [ ] Reuse the existing build directory across `mpd` and `mpd-ups` (already
+- [x] Add `ccache` and wire it into the Meson build, mounted at a cache dir.
+- [x] Reuse the existing build directory across `mpd` and `mpd-ups` (already
   done) and consider splitting long `RUN` steps for clearer failures/caching.
-- [ ] Clean up apt lists where appropriate without hurting layer reuse.
+- [x] Clean up apt lists where appropriate without hurting layer reuse.
 
 ## Quick verification checklist after changes
 

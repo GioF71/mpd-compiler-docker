@@ -48,6 +48,7 @@ See the following table for changes starting from 2023-07-20.
 
 Date|Major Changes
 :---|:---
+2026-12-27|Drop linux/arm/v5 and linux/arm/v6 builds
 2026-12-13|Bump to latest mpd version (see issue [#101](https://github.com/GioF71/mpd-compiler-docker/issues/101))
 2026-12-06|Bump to latest mpd version (see issue [#99](https://github.com/GioF71/mpd-compiler-docker/issues/99))
 2026-11-12|Bump to latest mpd version (see issue [#97](https://github.com/GioF71/mpd-compiler-docker/issues/97))

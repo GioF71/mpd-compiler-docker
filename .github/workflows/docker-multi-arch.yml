@@ -38,16 +38,6 @@ jobs:
             platform_tag: armv7
             runner: ubuntu-latest
             qemu: true
-          - base: trixie
-            platform: linux/arm/v6
-            platform_tag: armv6
-            runner: ubuntu-latest
-            qemu: true
-          - base: trixie
-            platform: linux/arm/v5
-            platform_tag: armv5
-            runner: ubuntu-latest
-            qemu: true
 
     steps:
       - name: Checkout
@@ -144,7 +134,7 @@ jobs:
             repo="${tag%:*}"
             name="${tag##*:}"
             sources=()
-            for platform_tag in amd64 arm64 armv7 armv6 armv5; do
+            for platform_tag in amd64 arm64 armv7; do
               sources+=("${repo}:${name}-${platform_tag}")
             done
             echo "Creating [${tag}] from [${sources[*]}]"

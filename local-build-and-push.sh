@@ -7,7 +7,7 @@ echo "TODAY=${TODAY}"
 
 # debian trixie
 docker buildx build . \
-    --platform linux/amd64,linux/arm64/v8,linux/arm/v7,linux/arm/v6,linux/arm/v5 \
+    --platform linux/amd64,linux/arm64/v8,linux/arm/v7 \
     --build-arg BASE_IMAGE=debian:trixie-slim \
     --tag giof71/mpd-compiler:trixie-${MPD_VERSION}-${TODAY} \
     --tag giof71/mpd-compiler:trixie-${MPD_VERSION} \

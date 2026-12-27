@@ -16,8 +16,6 @@ Workflow: `.github/workflows/docker-multi-arch.yml`
   linux/amd64
   linux/arm64/v8
   linux/arm/v7
-  linux/arm/v6
-  linux/arm/v5
   ```
 
 - All platforms are built in one `docker/build-push-action` invocation with
@@ -33,11 +31,12 @@ Workflow: `.github/workflows/docker-multi-arch.yml`
 
 ## Why it is slow on GitHub Actions
 
-1. **QEMU emulation for 4 of 5 platforms**
-   - Only `linux/amd64` is native.
-   - `arm64/v8`, `arm/v7`, `arm/v6`, and `arm/v5` compile C++ under `qemu-user`.
-   - C++ compilation under QEMU is typically 10–30× slower than native;
-     `arm/v5` and `arm/v6` are the worst.
+1. **QEMU emulation for `linux/arm/v7`**
+   - `linux/amd64` and `linux/arm64/v8` build natively; `arm/v7` compiles C++
+     under `qemu-user`.
+   - C++ compilation under QEMU is typically 10–30× slower than native.
+   - `linux/arm/v6` and `linux/arm/v5` were previously the slowest platforms
+     and have been dropped.
 2. **No build cache between runs**
    - GitHub-hosted runners are ephemeral.
    - `docker/build-push-action` has no `cache-from` / `cache-to`.
@@ -75,10 +74,6 @@ runner.
           runner: ubuntu-24.04-arm
         - platform: linux/arm/v7
           runner: ubuntu-latest   # QEMU
-        - platform: linux/arm/v6
-          runner: ubuntu-latest   # QEMU
-        - platform: linux/arm/v5
-          runner: ubuntu-latest   # QEMU
   ```
 
 - [x] Set up QEMU only for the QEMU-based legs (or keep it for now; it only
@@ -109,13 +104,15 @@ runner.
   key it via the build arg/version or split clone from build carefully.
 - [ ] Consider a cache-warming workflow on `main` so tag builds start warm.
 
-### Step 3 — Deal with legacy ARM platforms
+### Step 3 — Deal with legacy ARM platforms (done)
 
-- [ ] Decide whether `linux/arm/v5` and `linux/arm/v6` are still needed
+- [x] Decide whether `linux/arm/v5` and `linux/arm/v6` are still needed
   (they are the slowest QEMU builds).
 - [ ] If still needed, evaluate cross-compiling `arm/v7` / `arm/v6` / `arm/v5`
   on native runners instead of compiling under QEMU.
-- [ ] Otherwise remove or move them to an optional/manual workflow.
+- [x] Otherwise remove or move them to an optional/manual workflow.
+  - `linux/arm/v5` and `linux/arm/v6` were removed from the workflow,
+    prepare script, local build helpers, and prebuilt update script.
 
 ### Step 4 — Optimize the Dockerfile
 

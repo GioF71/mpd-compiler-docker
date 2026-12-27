@@ -13,9 +13,6 @@ printf 'REF_NAME: [%s]\n' "$ref_name"
 printf 'REF: [%s]\n' "$ref"
 
 build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7"
-if [[ "$distro_id" == "trixie" ]]; then
-  build_platforms="${build_platforms},linux/arm/v6,linux/arm/v5"
-fi
 
 declare -A base_image_from_matrix
 base_image_from_matrix[trixie]=debian:trixie-slim

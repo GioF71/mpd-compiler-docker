@@ -9,24 +9,23 @@ concurrency:
 
 on:
   push:
-    tags:
-      - "release/*"
-      - "doc/*"
+    branches:
+      - "main"
 
 jobs:
   sync-readme:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Docker Hub README & description sync
-        uses: meeDamian/sync-readme@v1.0.6
+        uses: peter-evans/dockerhub-description@v5
         with:
-          user: ${{ secrets.DOCKER_USERNAME }}
-          pass: ${{ secrets.DOCKER_PASSWORD }}
-          slug: ${{ secrets.DOCKER_USERNAME }}/mpd-compiler
-          readme: ./README.md
-          description: MPD Compiler
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+          repository: ${{ secrets.DOCKER_USERNAME }}/mpd-compiler
+          readme-filepath: ./README.md
+          short-description: MPD Compiler
+          enable-url-completion: true

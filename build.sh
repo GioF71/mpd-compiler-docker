@@ -21,7 +21,7 @@ local_tag[noble]=local-noble
 
 DEFAULT_BASE_IMAGE=trixie
 DEFAULT_TAG=local
-DEFAULT_GIT_VERSION=v0.25.2
+DEFAULT_GIT_VERSION=v0.25.3
 
 tag=""
 git_branch="$DEFAULT_GIT_VERSION"

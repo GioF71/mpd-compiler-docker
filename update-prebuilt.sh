@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MPD_VERSION=0.25.2
+MPD_VERSION=0.25.3
 
 docker stop mpd-v5 && docker rm mpd-v5
 docker stop mpd-v6 && docker rm mpd-v6

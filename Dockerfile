@@ -3,68 +3,28 @@ ARG BASE_IMAGE=debian:trixie-slim
 FROM ${BASE_IMAGE} AS base
 ARG USE_GIT_BRANCH=v0.25.3
 
-RUN apt-get update
+# Enable deb-src entries (both deb822 and legacy APT formats) so that
+# apt-get build-dep can fetch MPD's distribution build dependencies.
+RUN if ls /etc/apt/sources.list.d/*.sources >/dev/null 2>&1; then \
+        sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/*.sources; \
+    fi; \
+    if [ -f /etc/apt/sources.list ]; then \
+        sed -i 's/^deb /deb-src /' /etc/apt/sources.list; \
+    fi
 
-# libraries needed for building
-RUN apt-get -y install meson \
+# Install build tools plus the base distribution's MPD Build-Depends.
+# Extra optional codecs not enabled by Debian's mpd package:
+RUN apt-get update \
+ && apt-get -y install --no-install-recommends \
+    ca-certificates \
+    git \
     g++ \
-    libfmt-dev \
-    libpcre2-dev \
-    libmad0-dev \
-    libmpg123-dev \
-    libid3tag0-dev \
-    libflac-dev \
-    libvorbis-dev \
-    libopus-dev \
-    libogg-dev \
-    libadplug-dev \
+    meson \
     libaudiofile-dev \
-    libsndfile1-dev \
-    libfaad-dev \
-    libfluidsynth-dev \
-    libgme-dev \
-    libmikmod-dev \
-    libmodplug-dev \
-    libmpcdec-dev \
-    libwavpack-dev \
-    libwildmidi-dev \
-    libsidplay2-dev \
-    libsidutils-dev \
-    libresid-builder-dev \
-    libavcodec-dev \
-    libavformat-dev \
-    libmp3lame-dev \
-    libtwolame-dev \
-    libshine-dev \
-    libsamplerate0-dev \
-    libsoxr-dev \
-    libbz2-dev \
-    libcdio-paranoia-dev \
-    libiso9660-dev \
-    libmms-dev \
-    libzzip-dev \
-    libcurl4-gnutls-dev \
-    libyajl-dev \
-    libexpat-dev \
-    libasound2-dev \
-    libao-dev \
-    libjack-jackd2-dev \
-    libopenal-dev \
-    libpulse-dev \
-    libshout3-dev \
-    libsndio-dev \
-    libmpdclient-dev \
-    libnfs-dev \
-    libupnp-dev \
-    libavahi-client-dev \
-    libsqlite3-dev \
-    libsystemd-dev \
-    libgtest-dev \
-    libboost-dev \
-    libicu-dev \
-    libchromaprint-dev \
     libgcrypt20-dev \
-    git
+    libtwolame-dev \
+ && apt-get -y build-dep --no-install-recommends mpd \
+ && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /source
 WORKDIR /source

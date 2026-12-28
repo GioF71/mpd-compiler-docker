@@ -43,8 +43,10 @@ RUN mkdir -p /source /app/bin
 WORKDIR /source
 RUN git clone --depth 1 --branch ${USE_GIT_BRANCH} https://github.com/GioF71/MPD.git
 WORKDIR /source/MPD
+# ARMv5/armel has no 64-bit atomics; MPD uses std::atomic<FloatDuration>,
+# so explicitly link libatomic (harmless on architectures that don't need it).
 RUN --mount=type=cache,target=/ccache,sharing=locked \
-    meson setup . output/release --buildtype=release -Db_ndebug=false
+    meson setup . output/release --buildtype=release -Db_ndebug=false -Dcpp_link_args=-latomic
 RUN --mount=type=cache,target=/ccache,sharing=locked \
     ninja -C output/release
 RUN cp /source/MPD/output/release/mpd /app/bin/mpd
@@ -63,7 +65,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get install -y --no-install-recommends libsidplay2 \
         libsidutils0 \
         libresid-builder-dev \
-        libaudiofile-dev && \
+        libaudiofile-dev \
+        libatomic1 && \
     apt-get -y autoremove && \
     rm -rf /var/lib/apt/lists/*
 

@@ -70,7 +70,9 @@ RUN mkdir /source
 WORKDIR /source
 RUN git clone https://github.com/GioF71/MPD.git --branch ${USE_GIT_BRANCH}
 WORKDIR /source/MPD
-RUN meson setup . output/release --buildtype=release -Db_ndebug=false
+# ARMv5/armel has no 64-bit atomics; MPD uses std::atomic<FloatDuration>,
+# so explicitly link libatomic (harmless on architectures that don't need it).
+RUN meson setup . output/release --buildtype=release -Db_ndebug=false -Dcpp_link_args=-latomic
 RUN ninja -C output/release
 RUN mkdir -p /app/bin
 RUN cp /source/MPD/output/release/mpd /app/bin/mpd
@@ -88,7 +90,8 @@ RUN apt-get -y install mpd --no-install-recommends
 RUN apt-get install -y --no-install-recommends libsidplay2 \
     libsidutils0 \
     libresid-builder-dev \
-    libaudiofile-dev
+    libaudiofile-dev \
+    libatomic1
 
 RUN apt-get -y autoremove
 RUN rm -rf /var/lib/apt/lists/*

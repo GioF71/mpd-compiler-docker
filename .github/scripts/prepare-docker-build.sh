@@ -12,7 +12,7 @@ printf 'REF_TYPE: [%s]\n' "$ref_type"
 printf 'REF_NAME: [%s]\n' "$ref_name"
 printf 'REF: [%s]\n' "$ref"
 
-build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7"
+build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7,linux/arm/v5"
 
 declare -A base_image_from_matrix
 base_image_from_matrix[trixie]=debian:trixie-slim

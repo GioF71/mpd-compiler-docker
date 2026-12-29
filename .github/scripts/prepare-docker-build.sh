@@ -5,17 +5,14 @@ ref_type="${REF_TYPE:-}"
 ref_name="${REF_NAME:-}"
 ref="${REF:-}"
 distro_id="${DISTRO_ID:-}"
-git_branch="${GIT_BRANCH:-v0.25.2}"
+git_branch="${GIT_BRANCH:-v0.25.3}"
 image_name="${DOCKER_IMAGE_NAME:-}"
 
 printf 'REF_TYPE: [%s]\n' "$ref_type"
 printf 'REF_NAME: [%s]\n' "$ref_name"
 printf 'REF: [%s]\n' "$ref"
 
-build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7"
-if [[ "$distro_id" == "trixie" ]]; then
-  build_platforms="${build_platforms},linux/arm/v6,linux/arm/v5"
-fi
+build_platforms="linux/amd64,linux/arm64/v8,linux/arm/v7,linux/arm/v5"
 
 declare -A base_image_from_matrix
 base_image_from_matrix[trixie]=debian:trixie-slim
@@ -26,8 +23,8 @@ base_tag_from_matrix[trixie]=trixie-slim
 base_tag_from_matrix[resolute]=resolute
 
 declare -A mpd_versions
-mpd_versions[master]=0.25.2
-mpd_versions[v0.25.2]=0.25.2
+mpd_versions[master]=0.25.3
+mpd_versions[v0.25.3]=0.25.3
 
 declare -A special_tags
 special_tags[trixie]="${image_name}:stable,${image_name}:latest"
